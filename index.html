@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive VSTEP Reading Practice Test 4 with four passages, forty questions, highlighting, timer, scoring, and explanations." />
+  <title>Reading Practice Test 4</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">VSTEP</span>
+      <div>
+        <h1>Reading Practice Test 4</h1>
+        <p>Passages • Questions • Explanations • Highlight</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="teacherBtn" class="ghost-btn small-btn">Guide</button>
+      <button id="resetAllBtn" class="ghost-btn small-btn reset-top-btn">Reset</button>
+      <div class="exam-card timer-card" aria-live="polite">
+        <span class="timer-label">Exam timer</span>
+        <strong id="timerDisplay">60:00</strong>
+        <button id="startPauseBtn" class="ghost-btn small-btn">Start</button>
+        <button id="resetTimerBtn" class="ghost-btn small-btn">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="passage-tabs" id="passageTabs" aria-label="Passage selector"></nav>
+
+  <main class="workspace">
+    <section class="reading-pane" aria-label="Reading passage">
+      <div class="pane-toolbar sticky-toolbar">
+        <div>
+          <p class="label">Reading Passage</p>
+          <h2 id="passageTitle">Passage 1</h2>
+        </div>
+        <div class="tool-buttons">
+          <button id="highlightToggle" class="tool-btn" title="Bật rồi nhấp vào câu trong bài đọc để đánh dấu">Highlight: Off</button>
+          <button id="clearHighlightsBtn" class="tool-btn">Clear highlights</button>
+          <button id="fontMinusBtn" class="tool-btn" aria-label="Giảm cỡ chữ">A−</button>
+          <button id="fontPlusBtn" class="tool-btn" aria-label="Tăng cỡ chữ">A+</button>
+        </div>
+      </div>
+      <div class="reading-help">
+        <strong>Cách dùng highlight:</strong> bật <em>Highlight</em>, sau đó nhấp vào câu hoặc cụm ý trong bài đọc. Nhấp lại để bỏ đánh dấu.
+      </div>
+      <article id="passageText" class="passage-text"></article>
+      <div class="site-credit">© Center for Foreign Languages - Can Tho University</div>
+    </section>
+
+    <aside class="question-pane" aria-label="Questions">
+      <div class="question-status">
+        <span id="answeredCount">0/10 answered</span>
+        <span id="scoreText">Score: --</span>
+      </div>
+
+      <div class="question-toolbar">
+        <button id="prevPassageBtn" class="ghost-btn">← Previous</button>
+        <button id="nextPassageBtn" class="ghost-btn">Next →</button>
+      </div>
+
+      <form id="questionForm" class="questions"></form>
+
+      <div class="submit-bar">
+        <button id="submitBtn" type="button" class="primary-btn">Check this passage</button>
+        <button id="showKeyBtn" type="button" class="ghost-btn">Show answer key</button>
+      </div>
+      <div id="resultBox" class="result-box" hidden></div>
+    </aside>
+  </main>
+
+  <dialog id="teacherDialog" class="teacher-dialog">
+    <div class="dialog-header">
+      <h2>Teacher Guide</h2>
+      <button id="closeTeacherBtn" class="icon-btn" aria-label="Close">×</button>
+    </div>
+    <div class="teacher-content">
+      <h3>Thông tin bài thi</h3>
+      <p><strong>Reading Test 4:</strong> 4 passages, 40 câu hỏi trắc nghiệm và thời gian làm bài 60 phút.</p>
+      <h3>Quy trình gợi ý</h3>
+      <ol>
+        <li><strong>Skimming:</strong> đọc nhanh tiêu đề và câu đầu mỗi đoạn để xác định chủ đề.</li>
+        <li><strong>Scanning:</strong> đọc câu hỏi, xác định từ khóa và tìm thông tin tương ứng.</li>
+        <li><strong>Highlight:</strong> đánh dấu câu chứa bằng chứng trước khi chọn đáp án.</li>
+        <li><strong>Timed practice:</strong> hoàn thành toàn bộ 40 câu trong 60 phút.</li>
+        <li><strong>Feedback:</strong> chấm từng passage và xem phần giải thích ngay dưới câu hỏi.</li>
+      </ol>
+      <h3>Chức năng</h3>
+      <ul>
+        <li>Đáp án, tiến độ, thời gian và highlight được lưu trên trình duyệt.</li>
+        <li>Nút <strong>Reset</strong> ở đầu trang xóa toàn bộ dữ liệu đã lưu của bài.</li>
+        <li>Nút <strong>A− / A+</strong> điều chỉnh cỡ chữ bài đọc.</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
